@@ -1,1 +1,27 @@
-*{box-sizing:border-box}body{margin:0;font:1.05rem/1.55 "Segoe UI",sans-serif;background:#f4f8f7;color:#102e33}header,main{max-width:62rem;margin:auto}header{padding:1rem 1.3rem;display:flex;justify-content:space-between;border-bottom:1px solid #a9c4c0}a{color:#075f63;text-underline-offset:.2em}main{padding:1rem 1.3rem 3rem}section{margin:1.2rem 0;padding:clamp(1.2rem,4vw,2.8rem);background:white;border:1px solid #c4d6d3;border-radius:1rem}.intro{color:#e7fffa;background:linear-gradient(125deg,#0d333b,#125952);padding-block:3.5rem}.intro p{max-width:40rem}.label{letter-spacing:.08em;text-transform:uppercase;font-size:.88rem}h1,h2,p{margin-top:0}h1{font-size:clamp(3rem,9vw,5.8rem);line-height:1.05;margin-bottom:1rem}h2{line-height:1.2}fieldset{display:flex;flex-wrap:wrap;gap:1rem;border:0;padding:0;margin:1rem 0}legend{font-weight:bold}fieldset label,.links a{padding:.55rem .85rem;border:1px solid #89b8af;border-radius:.5rem}input{accent-color:#087569}.summary{display:flex;flex-wrap:wrap;justify-content:space-between;background:#e5f2ee;padding:1.3rem;margin:1.3rem 0}.summary p{margin:0;max-width:34rem}#total{font-size:1.4rem}.links{display:flex;flex-wrap:wrap;gap:.7rem}.links a:first-child{background:#085f58;color:white}input[type=range],output{display:block;width:100%;margin:1rem 0}li{margin:.4rem 0}
+:root { color-scheme: dark; }
+main { max-width: 62rem; margin: auto; padding: 4.5rem 1.3rem 3rem; }
+main section {
+  margin: 1.2rem 0;
+  padding: clamp(1.2rem, 4vw, 2.8rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-l);
+  scroll-margin-top: 5rem;
+}
+.intro { background: var(--night-deep); padding-block: 3.5rem; }
+.intro p { max-width: 40rem; }
+.label { color: var(--amber); text-transform: uppercase; letter-spacing: .08em; font-size: var(--step--1); }
+h1, h2 { margin-bottom: 1rem; }
+h2 { font-size: var(--step-2); }
+fieldset, .links { display: flex; flex-wrap: wrap; gap: .7rem; }
+fieldset { border: 0; padding: 0; margin: 1rem 0; }
+legend { font-weight: bold; }
+fieldset label, .links a { padding: .55rem .85rem; border: 1px solid var(--line-strong); border-radius: var(--radius-s); }
+fieldset label:has(:checked) { background: var(--surface-2); border-color: var(--amber); }
+input { accent-color: var(--amber); }
+.summary { display: flex; flex-wrap: wrap; justify-content: space-between; background: var(--surface-2); padding: 1.3rem; margin: 1.3rem 0; }
+.summary p { margin: 0; max-width: 34rem; color: var(--sand-dim); }
+#total { color: var(--hot); font-size: 1.4rem; }
+#parts a, .links a:not(.btn) { color: var(--hot); text-underline-offset: .2em; }
+input[type=range], output { display: block; width: 100%; margin: 1rem 0; }
+li { margin: .4rem 0; }

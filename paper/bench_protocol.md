@@ -1,0 +1,77 @@
+# SalinityEye bench protocol (for the HardwareX validation section)
+
+This protocol produces the only data the manuscript may report. It extends the kit check in
+[kit/README.md](../kit/README.md) to the calibration matrix proposed on the Oasis Agritech
+validation page: three assemblies, five conductivity standards, an independent reference meter.
+Nothing in `paper/results/` may come from the logger's `--demo` mode or any generated data;
+`analysis.py` refuses samples named `bench-demo…` or `synthetic…`.
+
+## Equipment
+
+- Three SalinityEye assemblies (Atlas EZO-EC with K 1.0 probe, DS18B20, Arduino Uno), each built from
+  [kit/BOM.csv](../kit/BOM.csv) and calibrated as in the kit README (dry, 12,880 and 80,000 µS/cm).
+- Hanna HI98192 reference meter, calibrated per its manual and set to report EC at 25 °C.
+- Certified KCl conductivity standards at 1.413, 2.76, 5.0, 12.88 and 18.0 mS/cm (at 25 °C).
+  Record lot number and expiry of each bottle.
+- Temperature-controlled water bath able to hold 15, 20, 25, 30 and 35 °C (±0.5 °C), sample cups,
+  deionised water for rinsing, lint-free tissue.
+
+## Before the run
+
+1. Record for each assembly: probe serial, carrier and firmware version, calibration date and
+   standard lots, and the `Cal,?` reply.
+2. Let the standards, cups and probes equilibrate in the bath at each set point for at least 15 minutes.
+3. Note that 12.88 mS/cm is also the kit's low calibration point. Its error shows the calibration fit,
+   not independent accuracy; the manuscript reports it but does not count it as an independent check.
+
+## Accuracy and temperature matrix
+
+For every assembly, standard and temperature:
+
+1. Pour a fresh portion of the standard into a clean cup rinsed twice with that standard.
+   Never return used solution to the bottle.
+2. Immerse the SalinityEye EC probe, its DS18B20 and the reference probe together. Tap away bubbles.
+3. Wait for both instruments to be stable (three consecutive SalinityEye readings within 0.5% of each other).
+4. Take 10 repeat readings from each instrument, recording them side by side.
+5. Discard the portion. Repeat steps 1–4 with two more fresh portions (fills 1, 2 and 3).
+
+That is 5 standards × 5 temperatures × 3 fills × 10 repeats = 750 rows per assembly.
+
+## Drift check
+
+Leave one assembly's probe installed as it would be at an inlet, rinsed but not recalibrated.
+Once a day for 7 days, at 25 °C, read fresh portions of the 1.413 and 12.88 mS/cm standards
+(10 repeats each) with SalinityEye and the reference meter. Name these samples `drift-1.413` and
+`drift-12.88`.
+
+## Recording
+
+One CSV per assembly, UTF-8, with exactly these columns:
+
+| Column | Meaning |
+| --- | --- |
+| `timestamp` | UTC time of the reading, ISO 8601 (for example `2026-12-10T09:15:02Z`) |
+| `sample` | `std-<standard>` for the matrix (for example `std-2.76`), `drift-<standard>` for the drift check |
+| `standard_ms_cm` | Certified value of the standard at 25 °C, mS/cm |
+| `reference_ms_cm` | Reference meter reading of the same portion, mS/cm at 25 °C |
+| `device_ms_cm` | SalinityEye reading (logger µS/cm ÷ 1000), mS/cm at 25 °C |
+| `temp_c` | SalinityEye DS18B20 sample temperature, °C |
+| `fill` | 1, 2 or 3: which fresh portion |
+| `repeat` | 1–10 |
+
+Keep the original logger CSVs and the reference meter's own log beside the merged file.
+Record failed readings as they happened, with a note; do not delete rows.
+
+## Analysis
+
+    paper/.venv/Scripts/python paper/analysis.py assembly-A.csv
+
+This writes `paper/results/summary.json` and the three figures. Error is always SalinityEye against
+the reference meter for the same portion. Run each assembly separately and report all three.
+Only when the results have been reviewed, run with `--fill` to write them into the manuscript.
+
+## Decision criteria (to confirm before the run)
+
+Two acceptance figures exist and must be settled before data collection (see NOTES.md):
+the kit README proposes ≤5% error on every portion; the validation page proposes a bench MAPE of
+≤2.5%. Whichever is chosen, the manuscript reports the measured values whether or not they pass.

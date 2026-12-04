@@ -1,0 +1,37 @@
+# Copied from oasisagritech-site/tools/citations/refs/salinityeye.yaml (each DOI checked on Crossref).
+# Refresh with: cp ../oasisagritech-site/tools/citations/refs/salinityeye.yaml paper/references.yaml
+- doi: 10.1061/JRCEA4.0001137
+  title: "Crop Salt Tolerance—Current Assessment"
+  authors: Maas EV, Hoffman GJ
+  year: 1977
+  journal: Journal of the Irrigation and Drainage Division
+  supports: Crops tolerate salinity up to a threshold, above which yield falls roughly linearly as salinity rises.
+  checked_abstract: true
+- doi: 10.1002/ird.2456
+  title: "Drainage water reuse in the Nile Delta of Egypt: Fitting density functions and assessing temporal trends*"
+  authors: Shaban M
+  year: 2020
+  journal: Irrigation and Drainage
+  supports: Drainage water is reused for irrigation in the Nile Delta, and its salinity has been recorded since 1984.
+  checked_abstract: true
+- doi: 10.1023/B:EMAS.0000031719.83065.68
+  title: "Temperature-Electrical Conductivity Relation of Water for Environmental Monitoring and Geophysical Data Inversion"
+  authors: Hayashi M
+  year: 2004
+  journal: Environmental Monitoring and Assessment
+  supports: Water conductivity rises with temperature; a linear compensation to 25 °C approximates the relation well for natural waters.
+  checked_abstract: true
+- doi: 10.1371/journal.pone.0285092
+  title: "Laboratory evaluation of open source and commercial electrical conductivity sensor precision and accuracy: How do they compare?"
+  authors: Fulton SG, Stegen JC, Kaufman MH, Dowd J, Thompson A
+  year: 2023
+  journal: PLOS ONE
+  supports: Open-source EC sensors checked against calibration standards in the laboratory can match commercial sensors on accuracy and precision.
+  checked_abstract: true
+- doi: 10.3390/w16121708
+  title: "Long-Term Stability of Low-Cost IoT System for Monitoring Water Quality in Urban Rivers"
+  authors: Naloufi M, Abreu T, Souihi S, Therial C, Rodrigues NAdP, Le Goff AG
+  year: 2024
+  journal: Water
+  supports: Low-cost conductivity probes needed temperature compensation, and drift in the field required regular cleaning and calibration.
+  checked_abstract: true

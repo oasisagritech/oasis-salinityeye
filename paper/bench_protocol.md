@@ -70,8 +70,13 @@ This writes `paper/results/summary.json` and the three figures. Error is always 
 the reference meter for the same portion. Run each assembly separately and report all three.
 Only when the results have been reviewed, run with `--fill` to write them into the manuscript.
 
-## Decision criteria (to confirm before the run)
+## Acceptance criteria (fixed 2026-12-04, before any data)
 
-Two acceptance figures exist and must be settled before data collection (see NOTES.md):
-the kit README proposes ≤5% error on every portion; the validation page proposes a bench MAPE of
-≤2.5%. Whichever is chosen, the manuscript reports the measured values whether or not they pass.
+The bench passes only if both hold, for each assembly:
+
+1. Mean absolute percentage error across the whole matrix is 2.5% or less (the validation page figure).
+2. Every portion, meaning the mean of its 10 repeats, is within 5% of the reference meter's mean for that
+   portion (the kit README figure).
+
+`analysis.py` reports both, as `passes` in summary.json and as met / not met in the manuscript text.
+The manuscript reports the measured values whether or not they pass.

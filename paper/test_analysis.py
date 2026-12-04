@@ -95,3 +95,16 @@ def test_fill_replaces_placeholder_once(tmp_path):
 def test_real_manuscript_has_one_results_placeholder():
     text = (Path(__file__).parent / "manuscript.md").read_text(encoding="utf-8")
     assert text.count(analysis.PLACEHOLDER) == 1
+
+
+def test_worst_portion_and_pass_criteria(tmp_path):
+    good = analysis.analyze(write(tmp_path / "g.csv", matrix()))
+    assert good["max_portion_error"] == pytest.approx(0.0, abs=1e-12)
+    assert good["passes"] == {"mape_le_2_5": True, "every_portion_le_5": True}
+    rows = matrix()
+    for row in rows:  # one portion (1.413 mS/cm, 25 °C, fill 2) reads 6% high
+        if row[2] == 1.413 and row[5] == 25 and row[6] == 2:
+            row[4] = 1.413 * 1.06
+    bad = analysis.analyze(write(tmp_path / "b.csv", rows))
+    assert bad["max_portion_error"] == pytest.approx(6.0)
+    assert bad["passes"] == {"mape_le_2_5": True, "every_portion_le_5": False}

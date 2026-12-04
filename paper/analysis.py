@@ -24,6 +24,9 @@ COLUMNS = ("timestamp", "sample", "standard_ms_cm", "reference_ms_cm", "device_m
 NUMERIC = ("standard_ms_cm", "reference_ms_cm", "device_ms_cm", "temp_c")
 SYNTHETIC_PREFIXES = ("bench-demo", "synthetic")
 PLACEHOLDER = "{{RESULTS}}"
+# Acceptance (decided 2026-12-04): bench MAPE <= 2.5% AND every portion within 5% of the reference.
+MAPE_LIMIT = 2.5
+PORTION_LIMIT = 5.0
 
 
 def _key(value: float) -> str:
@@ -95,6 +98,12 @@ def analyze(csv_path) -> dict:
         if len(values) > 1:
             v = np.array(values)
             cv_parts[_key(std)].append(float(np.std(v, ddof=1) / np.mean(v) * 100))
+    portions = defaultdict(lambda: ([], []))  # one fresh fill at one temperature
+    for r in bench:
+        dev_list, ref_list = portions[(r["standard_ms_cm"], round(r["temp_c"]), r["fill"])]
+        dev_list.append(r["device_ms_cm"])
+        ref_list.append(r["reference_ms_cm"])
+    max_portion = max(abs(np.mean(d) - np.mean(f)) / np.mean(f) * 100 for d, f in portions.values())
     cv = {s: float(np.mean(parts)) for s, parts in sorted(cv_parts.items(), key=lambda kv: float(kv[0]))}
 
     drift_by_std = defaultdict(list)
@@ -115,6 +124,9 @@ def analyze(csv_path) -> dict:
         "intercept": float(intercept),
         "rmse": float(np.sqrt(np.mean((dev - ref) ** 2))),
         "mape": _mape(dev, ref),
+        "max_portion_error": float(max_portion),
+        "passes": {"mape_le_2_5": bool(_mape(dev, ref) <= MAPE_LIMIT),
+                   "every_portion_le_5": bool(max_portion <= PORTION_LIMIT)},
         "temp_comp_error_by_temp": temp_err,
         "cv_by_standard": cv,
         "drift_per_day": drift_per_day,
@@ -128,7 +140,11 @@ def results_markdown(results: dict) -> str:
         f"slope {results['slope']:.4f}, intercept {results['intercept']:.4f} mS/cm and R² {results['r2']:.4f}. "
         f"Root mean square error was {results['rmse']:.4f} mS/cm.",
         "",
-        f"Mean absolute percentage error (MAPE) was {results['mape']:.2f}%.",
+        f"Mean absolute percentage error (MAPE) was {results['mape']:.2f}% "
+        f"(criterion ≤{MAPE_LIMIT}%: {'met' if results['passes']['mape_le_2_5'] else 'not met'}). "
+        f"The worst single portion differed from the reference by {results['max_portion_error']:.2f}% "
+        f"(criterion ≤{PORTION_LIMIT}% for every portion: "
+        f"{'met' if results['passes']['every_portion_le_5'] else 'not met'}).",
         "",
         "| Sample temperature (°C) | MAPE after compensation to 25 °C (%) |",
         "| --- | --- |",

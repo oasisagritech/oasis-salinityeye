@@ -2,14 +2,13 @@
 
 Questions for Hicham, to settle before the bench run or before submission.
 
-1. **Hardware licence.** The HardwareX guide for authors (checked 2026-12-04) states that all designs
-   must be submitted under an open hardware licence. The repository is MIT, which covers the
-   firmware, software and documentation. The wiring and build design would usually also carry an
-   open-hardware licence such as CERN-OHL-P-2.0 (permissive, closest to MIT). Decide whether to add
-   one for the hardware design files; the Specifications table says "to confirm" until then.
-2. **Acceptance threshold.** The kit README proposes ≤5% error on every portion; the validation page
-   proposes bench MAPE ≤2.5%. Pick one before collecting data. The paper reports measured values
-   either way.
+1. **Hardware licence. Decided 2026-12-04:** the hardware design (wiring and build instructions in
+   kit/README.md, and kit/BOM.csv) is licensed CERN-OHL-P-2.0 (LICENSE-HARDWARE), the permissive
+   open-hardware licence closest to MIT, as HardwareX requires an open hardware licence for designs.
+   Firmware, software and other documentation stay MIT (LICENSE).
+2. **Acceptance threshold. Decided 2026-12-04:** both figures apply, because they measure different
+   things: bench MAPE ≤2.5% across the matrix and every portion within 5% of the reference.
+   analysis.py reports both. The paper reports measured values whether or not they pass.
 3. **Calibration point reused.** 12.88 mS/cm is both the low calibration point and one of the five
    test standards. Keep it (it shows calibration fit), but do not count it as independent accuracy.
 4. **Template.** HardwareX asks for its own manuscript template. manuscript.md follows the template's

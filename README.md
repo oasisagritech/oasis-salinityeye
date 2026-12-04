@@ -13,3 +13,7 @@ The firmware and logger are prototypes. Physical probe accuracy, field condition
 ## Paired plot trials
 
 Record irrigation water, drainage water or a 1:5 soil extract with the optional trial context. Each trial row carries its plot, paired control, visit, preparation method and amendment lot. [Field protocol](kit/field_protocol.md) · [Example context](kit/example-context.json)
+
+## Licence
+
+The hardware design (wiring and build instructions in [kit/README.md](kit/README.md), and [kit/BOM.csv](kit/BOM.csv)) is licensed under the [CERN Open Hardware Licence Version 2 – Permissive](LICENSE-HARDWARE) (CERN-OHL-P-2.0). Firmware, software and other documentation are licensed under the [MIT License](LICENSE).

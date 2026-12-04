@@ -13,7 +13,9 @@ authors:
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
 version: 0.1.0
-license: MIT
+license:
+- MIT
+- CERN-OHL-P-2.0
 repository-code: https://github.com/oasisagritech/oasis-salinityeye
 url: https://oasisagritech.org/products/salinityeye/
 keywords:

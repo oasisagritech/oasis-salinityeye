@@ -20,7 +20,7 @@ Confirm pin labels and probe wire colours against the supplied sheets. Install A
 
 1. Use the K 1.0 standards labelled 12,880 and 80,000 µS/cm. Follow Atlas's dry, low, high procedure. With the EC probe clean and dry, issue `Cal,dry`. Rinse between solutions. Immerse both probes in each fresh portion, clear bubbles and wait for stable readings before issuing `Cal,low,12880` and then `Cal,high,80000`. Check acknowledgements and `Cal,?`. Record the standard lots, expiry, temperature, and date.
 2. Independently calibrate the Hanna HI98192 per its manual. Select EC at 25 °C and match the instruments' compensation assumptions. Work near 25 °C first. Reserve a fresh certified 1,413 µS/cm standard exclusively for verification. Measure three fresh portions with each instrument. Log the sample ID, reference EC and temperature beside each SalinityEye result. Never pour used solution back.
-3. For each portion compute 100 × abs(node EC − standard EC) / standard EC. Proposed bench acceptance is ≤5% on every portion and ≤1 °C between temperature readings. Record failures and repeat the full check after correcting the cause.
+3. For each portion compute 100 × abs(node EC − standard EC) / standard EC. Bench acceptance is ≤5% on every portion and ≤1 °C between temperature readings. The full bench study (paper/bench_protocol.md) also requires a mean absolute percentage error of ≤2.5% across all standards and temperatures. Record failures and repeat the full check after correcting the cause.
 4. Compare both instruments on the same irrigation sample once a site is selected. Repeat at a second stabilized temperature and with an independent standard near the site's EC. Bench results apply only to tested conditions.
 
 ## Run on Raspberry Pi or Jetson

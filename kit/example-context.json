@@ -1,0 +1,12 @@
+{
+  "mode": "soil_extract_1_5",
+  "trial_id": "DS-01",
+  "block_id": "B1",
+  "plot_id": "P1",
+  "paired_plot_id": "P2",
+  "visit_id": "M02",
+  "treatment": "biochar",
+  "amendment_batch_id": "B017",
+  "method_id": "EC15-v1",
+  "calibration_id": "CAL-06"
+}

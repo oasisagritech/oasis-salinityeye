@@ -17,7 +17,7 @@ def reading(line):
     return temp, ec
 
 
-def record(lines, writer, stream, source, sample):
+def record(lines, writer, stream, source, sample, context=None):
     count = 0
     for line in lines:
         if line.startswith("#"):
@@ -28,7 +28,7 @@ def record(lines, writer, stream, source, sample):
         except ValueError as exc:
             print(f"Skipped reading: {exc}", file=sys.stderr)
             continue
-        writer.writerow([datetime.now(timezone.utc).isoformat(), source, sample, temp, ec])
+        writer.writerow([datetime.now(timezone.utc).isoformat(), source, sample, temp, ec, *(context or {}).values()])
         stream.flush()
         count += 1
     return count
@@ -41,7 +41,15 @@ def main():
     mode.add_argument("--port", help="USB serial device, preferably /dev/serial/by-id/...")
     parser.add_argument("--output", required=True, type=Path, help="New CSV file")
     parser.add_argument("--sample", required=True, help="Sample or standard identifier")
+    parser.add_argument("--trial-context", type=Path, help="Optional plot and method JSON")
     args = parser.parse_args()
+    context = {}
+    if args.trial_context:
+        from trial_context import load_context
+        try:
+            context = load_context(args.trial_context)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     if args.demo:
         source = Path(__file__).with_name("demo.txt").open()
         lines = source
@@ -56,8 +64,8 @@ def main():
         lines = usb_lines()
     with source, args.output.open("x", newline="", encoding="utf-8") as stream:
         writer = csv.writer(stream)
-        writer.writerow(["utc", "source", "sample", "temperature_C", "EC25_uS_cm"])
-        record(lines, writer, stream, "synthetic" if args.demo else "device", args.sample)
+        writer.writerow(["utc", "source", "sample", "temperature_C", "EC25_uS_cm", *context])
+        record(lines, writer, stream, "synthetic" if args.demo else "device", args.sample, context)
 
 
 if __name__ == "__main__":

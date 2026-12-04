@@ -34,4 +34,8 @@ Use the actual device path. Stop with Ctrl+C. Each run requires a fresh output f
 
 ## Scope
 
-This version measures water. Soil salinity, matric potential, crop-specific leaching, solar sizing and LoRa range require independent site measurements. Keep the Pi or Jetson on bench power for the first test.
+This instrument measures conductivity in water and prepared soil extracts. Soil interpretation and irrigation guidance require site measurements. Keep the Pi or Jetson on bench power for the first test.
+
+## Paired plot trials
+
+Record irrigation water, drainage water or a 1:5 soil extract with the optional trial context. Each trial row carries its plot, paired control, visit, preparation method and amendment lot. [Field protocol](field_protocol.md) · [Example context](example-context.json)

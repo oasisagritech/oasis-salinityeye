@@ -9,3 +9,7 @@ Run the synthetic bench example with Python 3:
     python kit/logger.py --demo --sample bench-demo --output demo.csv
 
 The firmware and logger are prototypes. Physical probe accuracy, field conditions and host interoperability still require bench measurements.
+
+## Paired plot trials
+
+Record irrigation water, drainage water or a 1:5 soil extract with the optional trial context. Each trial row carries its plot, paired control, visit, preparation method and amendment lot. [Field protocol](kit/field_protocol.md) · [Example context](kit/example-context.json)

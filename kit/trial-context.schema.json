@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SalinityEye trial context v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "mode",
+    "trial_id",
+    "block_id",
+    "plot_id",
+    "paired_plot_id",
+    "visit_id",
+    "treatment",
+    "amendment_batch_id",
+    "method_id",
+    "calibration_id"
+  ],
+  "properties": {
+    "mode": {
+      "enum": [
+        "irrigation_water",
+        "drainage_water",
+        "soil_extract_1_5"
+      ]
+    },
+    "trial_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "block_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "plot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "paired_plot_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "visit_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "treatment": {
+      "enum": [
+        "control",
+        "biochar",
+        "acid_modified_biochar",
+        "organic_amendment"
+      ]
+    },
+    "amendment_batch_id": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "method_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "calibration_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "treatment": {
+            "const": "control"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "amendment_batch_id": {
+            "type": "null"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "amendment_batch_id": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  ]
+}

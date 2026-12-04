@@ -26,7 +26,7 @@ conductivity standards and five temperatures, plus a 7-day drift check.
 | Closest commercial analog | Handheld EC meters such as the Hanna HI98192 (used here as the reference) |
 | Open source license | Software and documentation: MIT. Hardware design files: to confirm (see NOTES.md) |
 | Cost of hardware | CAD 603.45 (Raspberry Pi 5 build) or CAD 1,273.49 (Jetson build), excluding the reference meter, standards and consumables |
-| Source file repository | https://github.com/oasisagritech/oasis-salinityeye · Zenodo: https://doi.org/{{DOI}} |
+| Source file repository | https://github.com/oasisagritech/oasis-salinityeye · Zenodo: https://doi.org/10.5281/zenodo.24847210 |
 
 ## 1. Hardware in context
 
@@ -58,13 +58,13 @@ verification steps are part of the documented procedure rather than an afterthou
 
 | File | Type | License | Location |
 | --- | --- | --- | --- |
-| kit/firmware/salinityeye/salinityeye.ino | Arduino firmware | MIT | Repository and Zenodo {{DOI}} |
-| kit/logger.py | Python logger | MIT | Repository and Zenodo {{DOI}} |
-| kit/trial_context.py, kit/trial-context.schema.json | Trial context helper and schema | MIT | Repository and Zenodo {{DOI}} |
-| kit/README.md | Wiring, calibration and operation | MIT | Repository and Zenodo {{DOI}} |
-| kit/field_protocol.md | Soil-extract and drainage sampling protocol | MIT | Repository and Zenodo {{DOI}} |
-| kit/BOM.csv | Bill of materials | MIT | Repository and Zenodo {{DOI}} |
-| paper/bench_protocol.md, paper/analysis.py | Validation protocol and analysis | MIT | Repository and Zenodo {{DOI}} |
+| kit/firmware/salinityeye/salinityeye.ino | Arduino firmware | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| kit/logger.py | Python logger | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| kit/trial_context.py, kit/trial-context.schema.json | Trial context helper and schema | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| kit/README.md | Wiring, calibration and operation | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| kit/field_protocol.md | Soil-extract and drainage sampling protocol | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| kit/BOM.csv | Bill of materials | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
+| paper/bench_protocol.md, paper/analysis.py | Validation protocol and analysis | MIT | Repository and Zenodo 10.5281/zenodo.24847210 |
 
 ## 4. Bill of materials
 

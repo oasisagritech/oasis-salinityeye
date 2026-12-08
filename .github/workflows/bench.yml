@@ -11,3 +11,9 @@ jobs:
       - run: arduino-cli compile --fqbn arduino:avr:uno kit/firmware/salinityeye
       - run: python3 kit/logger.py --demo --sample bench --output demo.csv
       - run: test "$(wc -l < demo.csv)" -eq 4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install numpy pytest
+      - run: python -m pytest sim -q
+      - run: python sim/bench_mc.py --runs 2000 --output /tmp/bench_mc.json

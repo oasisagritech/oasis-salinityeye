@@ -44,6 +44,7 @@ void loop() {
   dtostrf(t, 1, 2, setTemp + 2);
   if (!command(setTemp)) {
     Serial.println(F("# EC temperature compensation failed"));
+    delay(1000);  // an absent or miswired carrier fails at once; do not flood the USB link
     return;
   }
   if (Serial.available()) {
@@ -58,10 +59,14 @@ void loop() {
         Serial.print(' ');
         Serial.println(reply);
       } else Serial.println(F("# command failed"));
+    } else if (input.length()) {
+      Serial.print(F("# command not recognised: "));
+      Serial.println(input.c_str());
     }
   }
   if (!command("R")) {
     Serial.println(F("# EC read failed"));
+    delay(1000);
     return;
   }
   // EC is the first field when EC output is enabled.

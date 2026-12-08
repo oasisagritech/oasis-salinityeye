@@ -1,0 +1,136 @@
+{
+  "note": "Predicted from assumed error sizes. Not measured data; do not report as bench results.",
+  "criteria": {
+    "mape_limit_pct": 2.5,
+    "portion_limit_pct": 5.0
+  },
+  "runs": 4000,
+  "seed": 20261208,
+  "scenarios": {
+    "typical parts": {
+      "p_pass_one_assembly": 0.99975,
+      "p_pass_all_three": 0.9992501874843751,
+      "p_mape_ok": 0.99975,
+      "p_portions_ok": 1.0,
+      "mape_median": 0.5330972041430048,
+      "mape_p95": 1.2525720210075941,
+      "worst_portion_median": 1.417337145508803,
+      "worst_portion_p95": 2.2873666246386577,
+      "median_mape_by_source": {
+        "EZO-EC gain and linearity": 0.3516881250384323,
+        "DS18B20 temperature offset": 0.19461383728797155,
+        "reference meter": 0.28666414592614653,
+        "portion and repeat noise": 0.2983029859614359
+      },
+      "assumptions": {
+        "gain_u": 0.0,
+        "gain_s": 0.005,
+        "fixed_gain": 0.0,
+        "nonlin_u": 0.005,
+        "ds18b20_u": 0.0,
+        "ds18b20_s": 0.15,
+        "ref_u": 0.005,
+        "ref_temp_u": 0.2,
+        "alpha_mismatch": 0.0,
+        "fill_s": 0.003,
+        "repeat_s": 0.002
+      }
+    },
+    "datasheet worst case": {
+      "p_pass_one_assembly": 0.99575,
+      "p_pass_all_three": 0.9873041107343751,
+      "p_mape_ok": 0.99575,
+      "p_portions_ok": 1.0,
+      "mape_median": 0.8331304262060117,
+      "mape_p95": 1.8099453630322127,
+      "worst_portion_median": 2.0288338081107,
+      "worst_portion_p95": 3.2603592289028365,
+      "median_mape_by_source": {
+        "EZO-EC gain and linearity": 0.5137400594812552,
+        "DS18B20 temperature offset": 0.46479076717013135,
+        "reference meter": 0.5736890981852345,
+        "portion and repeat noise": 0.2983029859614359
+      },
+      "assumptions": {
+        "gain_u": 0.01,
+        "gain_s": 0.0,
+        "fixed_gain": 0.0,
+        "nonlin_u": 0.01,
+        "ds18b20_u": 0.5,
+        "ds18b20_s": 0.0,
+        "ref_u": 0.01,
+        "ref_temp_u": 0.4,
+        "alpha_mismatch": 0.0,
+        "fill_s": 0.003,
+        "repeat_s": 0.002
+      }
+    },
+    "EZO's whole 2% spec as calibration gain": {
+      "p_pass_one_assembly": 0.94625,
+      "p_pass_all_three": 0.8472619003906251,
+      "p_mape_ok": 0.94625,
+      "p_portions_ok": 1.0,
+      "mape_median": 1.049775797388814,
+      "mape_p95": 2.5314563778379755,
+      "worst_portion_median": 2.2793005238641015,
+      "worst_portion_p95": 3.831468492379541,
+      "median_mape_by_source": {
+        "EZO-EC gain and linearity": 0.978506878252898,
+        "DS18B20 temperature offset": 0.46479076717013135,
+        "reference meter": 0.5736890981852345,
+        "portion and repeat noise": 0.2983029859614359
+      },
+      "assumptions": {
+        "gain_u": 0.02,
+        "gain_s": 0.0,
+        "fixed_gain": 0.0,
+        "nonlin_u": 0.0,
+        "ds18b20_u": 0.5,
+        "ds18b20_s": 0.0,
+        "ref_u": 0.01,
+        "ref_temp_u": 0.4,
+        "alpha_mismatch": 0.0,
+        "fill_s": 0.003,
+        "repeat_s": 0.002
+      }
+    },
+    "worst case, compensation not matched": {
+      "p_pass_one_assembly": 0.99525,
+      "p_pass_all_three": 0.9858175803281249,
+      "p_mape_ok": 0.99575,
+      "p_portions_ok": 0.999,
+      "mape_median": 0.9955015871179627,
+      "mape_p95": 1.8355172115805323,
+      "worst_portion_median": 2.799801283799693,
+      "worst_portion_p95": 4.022729056211614,
+      "median_mape_by_source": {
+        "EZO-EC gain and linearity": 0.5137400594812552,
+        "DS18B20 temperature offset": 0.46479076717013135,
+        "reference meter": 0.5736890981852345,
+        "compensation coefficient mismatch": 0.5999999999999981,
+        "portion and repeat noise": 0.2983029859614359
+      },
+      "assumptions": {
+        "gain_u": 0.01,
+        "gain_s": 0.0,
+        "fixed_gain": 0.0,
+        "nonlin_u": 0.01,
+        "ds18b20_u": 0.5,
+        "ds18b20_s": 0.0,
+        "ref_u": 0.01,
+        "ref_temp_u": 0.4,
+        "alpha_mismatch": 0.001,
+        "fill_s": 0.003,
+        "repeat_s": 0.002
+      }
+    }
+  },
+  "gain_sweep_p_pass": {
+    "0.5": 0.9985,
+    "1.0": 0.9785,
+    "1.5": 0.902,
+    "2.0": 0.733,
+    "2.5": 0.5095,
+    "3.0": 0.284
+  }
+}

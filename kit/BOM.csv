@@ -2,7 +2,7 @@ variant,ref,part,qty,unit_usd,source
 shared,EC,Atlas Scientific EC-KIT-1.0,1,236.56,https://ca.robotshop.com/products/atlas-scientific-conductivity-sensor-k-10-kit
 shared,TEMP,Waterproof DS18B20 with 4.7 kΩ resistor,1,7.16,https://www.pishop.ca/product/waterproof-ds18b20-digital-temperature-sensor-extras/
 shared,MCU,Arduino Uno Rev3,1,25.19,https://x2robotics.ca/arduino/arduino-boards
-pi,HOST,Raspberry Pi 5 4 GB Essentials kit,1,165.56,https://www.canakit.com/raspberry-pi-5-4gb.html?cid=CAD
+pi,HOST,Raspberry Pi 5 4 GB Essentials kit,1,165.56,https://www.canakit.com/raspberry-pi-5-4gb.html
 jetson,HOST,Jetson Orin Nano Super Developer Kit,1,647.99,https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html
 reference,REF,Hanna HI98192 handheld reference meter,1,794.16,https://hannacan.com/product/waterproof-portable-ec-tds-resistivity-salinity-meter-hi98192/
 shared,STD,Certified 1413 µS/cm check standard,1,,https://plantproducts.com/ca-en/category/outdoor-fruits-and-vegetables-equipment-testing-equipment-hanna-instruments

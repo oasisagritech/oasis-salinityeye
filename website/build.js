@@ -25,7 +25,7 @@ const components = [
     "HOST",
     "Raspberry Pi 5 4 GB Essentials kit",
     165.56,
-    "https://www.canakit.com/raspberry-pi-5-4gb.html?cid=CAD"
+    "https://www.canakit.com/raspberry-pi-5-4gb.html"
   ],
   [
     "jetson",

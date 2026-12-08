@@ -24,8 +24,8 @@ conductivity standards and five temperatures, plus a 7-day drift check.
 | Subject area | Agricultural engineering; environmental monitoring |
 | Hardware type | Measuring physical properties and in-lab sensors; field measurements and sensors |
 | Closest commercial analog | Handheld EC meters such as the Hanna HI98192 (used here as the reference) |
-| Open source license | Hardware design (wiring, build instructions, bill of materials): CERN-OHL-P-2.0. Firmware, software and documentation: MIT |
-| Cost of hardware | CAD 603.45 (Raspberry Pi 5 build) or CAD 1,273.49 (Jetson build), excluding the reference meter, standards and consumables |
+| Open source license | Hardware design (wiring, build instructions, bill of materials): CERN-OHL-P-2.0. Firmware and software: MIT. Documentation: CC BY 4.0 |
+| Cost of hardware | about USD 434 (Raspberry Pi 5 build) or USD 917 (Jetson build), excluding the reference meter, standards and consumables |
 | Source file repository | https://github.com/oasisagritech/oasis-salinityeye · Zenodo: https://doi.org/10.5281/zenodo.24847210 |
 
 ## 1. Hardware in context
@@ -68,18 +68,18 @@ verification steps are part of the documented procedure rather than an afterthou
 
 ## 4. Bill of materials
 
-Generated from kit/BOM.csv on 2026-12-04. Prices are Canadian retail at the listed sources.
+Generated from kit/BOM.csv on 2026-12-04. Prices are approximate, in US dollars, at the listed sources.
 "Shared" parts are needed by both builds; choose one host (pi or jetson). The reference meter is needed
 only for calibration checks and validation.
 
-| Designator | Component | Build | Qty | Unit cost (CAD) | Source of materials |
+| Designator | Component | Build | Qty | Unit cost (USD) | Source of materials |
 | --- | --- | --- | --- | --- | --- |
-| EC | Atlas Scientific EC-KIT-1.0 | shared | 1 | 328.56 | https://ca.robotshop.com/products/atlas-scientific-conductivity-sensor-k-10-kit |
-| TEMP | Waterproof DS18B20 with 4.7 kΩ resistor | shared | 1 | 9.95 | https://www.pishop.ca/product/waterproof-ds18b20-digital-temperature-sensor-extras/ |
-| MCU | Arduino Uno Rev3 | shared | 1 | 34.99 | https://x2robotics.ca/arduino/arduino-boards |
-| HOST | Raspberry Pi 5 4 GB Essentials kit | pi | 1 | 229.95 | https://www.canakit.com/raspberry-pi-5-4gb.html?cid=CAD |
-| HOST | Jetson Orin Nano Super Developer Kit | jetson | 1 | 899.99 | https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html |
-| REF | Hanna HI98192 handheld reference meter | reference | 1 | 1103.00 | https://hannacan.com/product/waterproof-portable-ec-tds-resistivity-salinity-meter-hi98192/ |
+| EC | Atlas Scientific EC-KIT-1.0 | shared | 1 | 236.56 | https://ca.robotshop.com/products/atlas-scientific-conductivity-sensor-k-10-kit |
+| TEMP | Waterproof DS18B20 with 4.7 kΩ resistor | shared | 1 | 7.16 | https://www.pishop.ca/product/waterproof-ds18b20-digital-temperature-sensor-extras/ |
+| MCU | Arduino Uno Rev3 | shared | 1 | 25.19 | https://x2robotics.ca/arduino/arduino-boards |
+| HOST | Raspberry Pi 5 4 GB Essentials kit | pi | 1 | 165.56 | https://www.canakit.com/raspberry-pi-5-4gb.html |
+| HOST | Jetson Orin Nano Super Developer Kit | jetson | 1 | 647.99 | https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html |
+| REF | Hanna HI98192 handheld reference meter | reference | 1 | 794.16 | https://hannacan.com/product/waterproof-portable-ec-tds-resistivity-salinity-meter-hi98192/ |
 | STD | Certified 1413 µS/cm check standard | shared | 1 | not priced | https://plantproducts.com/ca-en/category/outdoor-fruits-and-vegetables-equipment-testing-equipment-hanna-instruments |
 | SUP | USB A–B data cable / breadboard / jumpers / distilled water / sample cups | shared | 1 | not priced | Local electronics and laboratory suppliers |
 | BOOT | Jetson-compatible microSD card 64 GB or larger | jetson | 1 | not priced | Local electronics supplier |

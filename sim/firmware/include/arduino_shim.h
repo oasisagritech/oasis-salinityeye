@@ -23,7 +23,10 @@ inline void delay(unsigned long ms) { sim::now_ms += ms; }
 inline unsigned long millis() { return sim::now_ms; }
 
 inline char *dtostrf(double value, signed char width, unsigned char prec, char *out) {
-  std::snprintf(out, 32, "%*.*f", (int)width, (int)prec, value);
+  // Like AVR dtostrf: writes only the characters needed, so the caller's buffer size is what matters.
+  char tmp[64];
+  int n = std::snprintf(tmp, sizeof tmp, "%*.*f", (int)width, (int)prec, value);
+  std::memcpy(out, tmp, (size_t)n + 1);
   return out;
 }
 

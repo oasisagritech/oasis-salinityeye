@@ -19,3 +19,7 @@ Record irrigation water, drainage water or a 1:5 soil extract with the optional 
 - Software: MIT, see [LICENSE](LICENSE).
 - Hardware design (wiring and build instructions in [kit/README.md](kit/README.md), and [kit/BOM.csv](kit/BOM.csv)): CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P-2.0), see [LICENSE-HARDWARE](LICENSE-HARDWARE).
 - Documentation (this README and the other written guides, protocols and data sheets): Creative Commons Attribution 4.0 (CC BY 4.0), see [LICENSE-DOCS.txt](LICENSE-DOCS.txt).
+
+## 3D-printable parts
+
+OpenSCAD source and STL files are in [`hardware/3d/`](hardware/3d/). [Turn them in 3D](https://oasisagritech.org/designs/salinityeye/). CAD only: not yet sliced, printed or fit-checked.

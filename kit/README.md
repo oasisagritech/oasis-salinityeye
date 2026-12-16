@@ -1,6 +1,6 @@
 # SalinityEye • water bench kit
 
-Measure irrigation-water electrical conductivity (EC) and sample temperature offline. Use one Arduino instrument with a Raspberry Pi 5 or NVIDIA Jetson Orin Nano Super. Physical validation is pending.
+Measure irrigation-water electrical conductivity (EC) and sample temperature offline. Use one Arduino instrument with a Raspberry Pi 5. Physical validation is pending.
 
 ## Assemble
 
@@ -23,9 +23,9 @@ Confirm pin labels and probe wire colours against the supplied sheets. Install A
 3. For each portion compute 100 × abs(node EC − standard EC) / standard EC. Bench acceptance is ≤5% on every portion and ≤1 °C between temperature readings. The full bench study (paper/bench_protocol.md) also requires a mean absolute percentage error of ≤2.5% across all standards and temperatures. Record failures and repeat the full check after correcting the cause.
 4. Compare both instruments on the same irrigation sample once a site is selected. Repeat at a second stabilized temperature and with an independent standard near the site's EC. Bench results apply only to tested conditions.
 
-## Run on Raspberry Pi or Jetson
+## Run on Raspberry Pi
 
-Start with Raspberry Pi OS 64-bit on the Pi or the NVIDIA JetPack system image for your Jetson kit. Connect the Uno to a USB host port. Both use the same commands below, from the extracted kit directory. For live logging install the distribution package once while online: `sudo apt install python3-serial`. Close the Arduino Serial Monitor before opening the logger. List ports with `ls -l /dev/serial/by-id/`. If access is denied, add your account to the device's serial access group (typically dialout) and sign in again.
+Start with Raspberry Pi OS 64-bit on the Pi. Connect the Uno to a USB host port. Run the commands below from the extracted kit directory. For live logging install the distribution package once while online: `sudo apt install python3-serial`. Close the Arduino Serial Monitor before opening the logger. List ports with `ls -l /dev/serial/by-id/`. If access is denied, add your account to the device's serial access group (typically dialout) and sign in again.
 
     python3 logger.py --demo --sample bench-demo --output demo.csv
     python3 logger.py --port /dev/ttyACM0 --sample inlet-01 --output inlet-01.csv
@@ -34,7 +34,7 @@ Use the actual device path. Stop with Ctrl+C. Each run requires a fresh output f
 
 ## Scope
 
-This instrument measures conductivity in water and prepared soil extracts. Soil interpretation and irrigation guidance require site measurements. Keep the Pi or Jetson on bench power for the first test.
+This instrument measures conductivity in water and prepared soil extracts. Soil interpretation and irrigation guidance require site measurements. Keep the Pi on bench power for the first test.
 
 ## Paired plot trials
 

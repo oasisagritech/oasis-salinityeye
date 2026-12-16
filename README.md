@@ -1,8 +1,8 @@
 # SalinityEye
 
-An offline irrigation-water conductivity and temperature instrument for Raspberry Pi 5 or NVIDIA Jetson Orin Nano Super. Both builds use the same Arduino Uno, Atlas EZO-EC K 1.0 probe and DS18B20 thermometer.
+An offline irrigation-water conductivity and temperature instrument for Raspberry Pi 5. It uses an Arduino Uno, Atlas EZO-EC K 1.0 probe and DS18B20 thermometer.
 
-[Choose a build on Oasis Agritech](https://oasisagritech.org/products/salinityeye/) · [Wiring, calibration and logger instructions](kit/README.md) · [Parts list in US dollars](kit/BOM.csv)
+[Build page on Oasis Agritech](https://oasisagritech.org/products/salinityeye/) · [Wiring, calibration and logger instructions](kit/README.md) · [Parts list in US dollars](kit/BOM.csv)
 
 Run the synthetic bench example with Python 3:
 

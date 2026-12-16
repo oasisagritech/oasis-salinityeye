@@ -28,13 +28,6 @@ const components = [
     "https://www.canakit.com/raspberry-pi-5-4gb.html"
   ],
   [
-    "jetson",
-    "HOST",
-    "Jetson Orin Nano Super Developer Kit",
-    647.99,
-    "https://www.canadacomputers.com/en/barebones-mini-pcs/267615/nvidia-jetson-orin-nano-super-developer-kit-945-13766-0000-000.html"
-  ],
-  [
     "reference",
     "REF",
     "Hanna HI98192 handheld reference meter",
@@ -54,22 +47,14 @@ const components = [
     "USB A–B data cable / breadboard / jumpers / distilled water / sample cups",
     null,
     "Local electronics and laboratory suppliers"
-  ],
-  [
-    "jetson",
-    "BOOT",
-    "Jetson-compatible microSD card 64 GB or larger",
-    null,
-    "Local electronics supplier"
   ]
 ];
 const usd = value => new Intl.NumberFormat("en-US",{style:"currency",currency:"USD",maximumFractionDigits:0}).format(value);
 function showBuild() {
-  const platform = document.querySelector("input[name=platform]:checked").value;
   const includeReference = document.querySelector("#reference").checked;
-  const selected = components.filter(([group]) => group === "shared" || group === platform || (includeReference && group === "reference"));
-  document.querySelector("#host").textContent = platform === "pi" ? "Raspberry Pi water logger" : "NVIDIA Jetson water logger";
-  document.querySelector("#purpose").textContent = platform === "pi" ? "Recommended first build for offline sampling." : "Use the same USB logger on JetPack, with room for later camera experiments.";
+  const selected = components.filter(([group]) => group === "shared" || group === "pi" || (includeReference && group === "reference"));
+  document.querySelector("#host").textContent = "Raspberry Pi water logger";
+  document.querySelector("#purpose").textContent = "Offline sampling over one USB connection.";
   document.querySelector("#total").textContent = "≈ " + usd(selected.reduce((sum,row) => sum + (row[3] || 0),0));
   const list = document.querySelector("#parts");
   list.replaceChildren();
@@ -88,7 +73,7 @@ function showCheck() {
   const error = Math.abs(ec - 1413) / 1413 * 100;
   document.querySelector("#result").textContent = ec + " µS/cm · " + error.toFixed(1) + "% difference · " + (error <= 5 ? "within" : "outside") + " the bench target.";
 }
-document.querySelectorAll("input[name=platform],#reference").forEach(el => el.addEventListener("change",showBuild));
+document.querySelectorAll("#reference").forEach(el => el.addEventListener("change",showBuild));
 document.querySelector("#ec").addEventListener("input",showCheck);
 showBuild();
 showCheck();

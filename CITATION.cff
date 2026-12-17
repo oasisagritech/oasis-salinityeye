@@ -4,15 +4,14 @@ message: If you use this work, please cite it as below.
 type: software
 title: 'SalinityEye: offline irrigation-water conductivity and temperature logger'
 abstract: An offline irrigation-water electrical conductivity and temperature logger for Raspberry Pi
-  5, built from an Arduino Uno, an Atlas EZO-EC K 1.0 probe and a DS18B20
-  thermometer, with a paired soil-extract and drainage trial mode. It is a research prototype; bench accuracy
-  has not yet been measured.
+  5, built from an Arduino Uno, an Atlas EZO-EC K 1.0 probe and a DS18B20 thermometer, with a paired soil-extract
+  and drainage trial mode. It is a research prototype; bench accuracy has not yet been measured.
 authors:
 - given-names: Hicham
   family-names: Haddad
   affiliation: Oasis Agritech
   orcid: https://orcid.org/0009-0006-3958-1190
-version: 0.1.0
+version: 0.2.0
 license:
 - MIT
 - CERN-OHL-P-2.0

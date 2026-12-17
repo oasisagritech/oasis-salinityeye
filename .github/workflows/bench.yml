@@ -15,5 +15,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install numpy pytest
-      - run: python -m pytest sim -q
+      - run: python -m pytest sim kit -q
       - run: python sim/bench_mc.py --runs 2000 --output /tmp/bench_mc.json

@@ -3,7 +3,7 @@
     python paper/analysis.py bench.csv          # writes paper/results/summary.json and figures
     python paper/analysis.py bench.csv --fill   # also replaces {{RESULTS}} in the manuscript
 
-The CSV must come from the bench protocol (paper/bench_protocol.md). All conductivities are in mS/cm,
+The CSV must come from the bench protocol (kit/bench_protocol.md). All conductivities are in mS/cm,
 compensated to 25 °C. Rows whose sample starts with "drift-" are the 7-day drift check; every other row
 is part of the accuracy matrix. Error is always the device reading against the reference meter reading
 of the same portion. Synthetic or demo rows are refused: this script only reports measured data.

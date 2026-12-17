@@ -1,3 +1,15 @@
+# Unreleased (main)
+
+Changes since v0.2.0, not yet in a release:
+
+- One test rule for every check: three fresh portions, ten repeat readings in each, each portion's mean within 5% of the reference meter. Written out and justified in kit/bench_protocol.md; kit/kit_check.py scores a check
+- Bench protocol moved from paper/ to kit/, so it is in the kit download
+- Clock: Raspberry Pi 5 RTC battery in the parts list; the logger refuses to log when the clock reads earlier than 2026
+- Auto-restart: kit/service/ installs a systemd service (start at boot, Restart=on-failure); logger gains --output-dir and --count
+- Parts list: every price now from a US supplier in US dollars (checked 2026-12-17); the check standard and supplies are itemised and priced
+
+Clock and service are not yet tried on hardware. No accuracy results are included.
+
 # SalinityEye v0.2.0
 
 Released 17 December 2026 by Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech.

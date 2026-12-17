@@ -1,4 +1,4 @@
-"""Monte Carlo of paper/bench_protocol.md: could a SalinityEye assembly that meets its parts'
+"""Monte Carlo of kit/bench_protocol.md: could a SalinityEye assembly that meets its parts'
 datasheets pass the acceptance criteria fixed on 2026-12-04?
 
     python sim/bench_mc.py                 # all scenarios, 4000 simulated bench runs each

@@ -5,7 +5,7 @@ Tests the kit before any part is bought. Two parts:
 1. **Firmware emulation**: `kit/firmware/salinityeye/salinityeye.ino` compiled unchanged for a PC, with
    software models of the Atlas EZO-EC carrier (I²C address 100) and the DS18B20. Its serial output goes
    through the real `kit/logger.py`.
-2. **Bench Monte Carlo**: the full matrix in [paper/bench_protocol.md](../paper/bench_protocol.md)
+2. **Bench Monte Carlo**: the full matrix in [kit/bench_protocol.md](../kit/bench_protocol.md)
    (5 standards × 5 temperatures × 3 portions × 10 repeats), scored with the same limits as
    `paper/analysis.py`, using error sizes taken from the parts' datasheets.
 

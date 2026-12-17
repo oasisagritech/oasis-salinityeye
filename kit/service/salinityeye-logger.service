@@ -1,0 +1,19 @@
+# SalinityEye logger service: starts at boot and restarts after a failure.
+# Installed by install.sh, which replaces @USER@ and @KIT@. Settings: /etc/default/salinityeye
+[Unit]
+Description=SalinityEye USB conductivity logger
+After=time-sync.target
+Wants=time-sync.target
+# Keep retrying, whatever the number of failures (unplugged Uno, clock not yet set).
+StartLimitIntervalSec=0
+
+[Service]
+Type=simple
+User=@USER@
+EnvironmentFile=/etc/default/salinityeye
+ExecStart=/usr/bin/python3 @KIT@/logger.py --port ${SALINITYEYE_PORT} --sample ${SALINITYEYE_SAMPLE} --output-dir ${SALINITYEYE_DATA}
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

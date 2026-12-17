@@ -2,11 +2,13 @@
 
 An offline irrigation-water conductivity and temperature instrument for Raspberry Pi 5. It uses an Arduino Uno, Atlas EZO-EC K 1.0 probe and DS18B20 thermometer.
 
-[Build page on Oasis Agritech](https://oasisagritech.org/products/salinityeye/) · [Wiring, calibration and logger instructions](kit/README.md) · [Parts list in US dollars](kit/BOM.csv)
+[Build page on Oasis Agritech](https://oasisagritech.org/products/salinityeye/) · [Wiring, calibration and logger instructions](kit/README.md) · [Bench test protocol and test rule](kit/bench_protocol.md) · [Parts list in US dollars](kit/BOM.csv)
 
 Run the synthetic bench example with Python 3:
 
     python kit/logger.py --demo --sample bench-demo --output demo.csv
+
+Every check uses one test rule: three fresh portions of a standard, ten repeat readings in each, and each portion's mean within 5% of the reference meter. The rule and the reasons for it are in [kit/bench_protocol.md](kit/bench_protocol.md); `kit/kit_check.py` scores a check. The Pi keeps time offline with its RTC battery, and `kit/service/` installs the logger as a service that starts at boot and restarts after a failure.
 
 The firmware and logger are prototypes. Physical probe accuracy, field conditions and host interoperability still require bench measurements.
 
@@ -22,7 +24,8 @@ Record irrigation water, drainage water or a 1:5 soil extract with the optional 
 | --- | --- | --- |
 | Wiring and build instructions, parts list | [kit/README.md](kit/README.md), [kit/BOM.csv](kit/BOM.csv) | CERN-OHL-P-2.0 |
 | Enclosure and probe holder | [hardware/3d/](hardware/3d/) | CERN-OHL-P-2.0 |
-| Arduino firmware and Raspberry Pi logger | [kit/firmware/](kit/firmware/), [kit/logger.py](kit/logger.py) | MIT |
+| Arduino firmware, Raspberry Pi logger, check script and service | [kit/firmware/](kit/firmware/), [kit/logger.py](kit/logger.py), [kit/kit_check.py](kit/kit_check.py), [kit/service/](kit/service/) | MIT |
+| Bench test protocol | [kit/bench_protocol.md](kit/bench_protocol.md) | CC BY 4.0 |
 
 **Bought parts**
 
@@ -30,7 +33,7 @@ Record irrigation water, drainage water or a 1:5 soil extract with the optional 
 | --- | --- |
 | [Arduino Uno Rev3](https://docs.arduino.cc/hardware/uno-rev3/) | Open hardware, published by Arduino under its own licence |
 | Atlas Scientific EC-KIT-1.0: EZO-EC circuit, isolated carrier and K 1.0 probe | Third-party, not open source as used here. [Public EZO-EC datasheet](https://files.atlas-scientific.com/EC_EZO_Datasheet.pdf) |
-| Raspberry Pi 5 | Third-party, not open hardware |
+| Raspberry Pi 5, its power supply, case and RTC battery | Third-party, not open hardware |
 | DS18B20 waterproof temperature sensor | Third-party chip and probe, not open source |
 | Cables, breadboard, resistor, calibration standards | Generic supplies |
 | Hanna HI98192 reference meter | Third-party, used only to check the readings |

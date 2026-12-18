@@ -1,0 +1,32 @@
+{
+  "box-base": {
+    "volume": 50896.8,
+    "bed_area": 8502.5,
+    "overhang": 119.7,
+    "size": [
+      121.8,
+      86.8,
+      32.4
+    ]
+  },
+  "box-lid": {
+    "volume": 21973.9,
+    "bed_area": 8476.2,
+    "overhang": 0.0,
+    "size": [
+      121.8,
+      86.8,
+      5.35
+    ]
+  },
+  "probe-holder": {
+    "volume": 20456.9,
+    "bed_area": 2431.4,
+    "overhang": 192.0,
+    "size": [
+      96.0,
+      30.0,
+      22.0
+    ]
+  }
+}

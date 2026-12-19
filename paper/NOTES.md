@@ -3,7 +3,7 @@
 Questions for Hicham, to settle before the bench run or before submission.
 
 1. **Hardware licence. Decided 2026-12-04:** the hardware design (wiring and build instructions in
-   kit/README.md, and kit/BOM.csv) is licensed CERN-OHL-P-2.0 (LICENSE-HARDWARE), the permissive
+   kit/README.md, and kit/BOM.csv) is licensed CERN-OHL-P-2.0 (LICENSE-HARDWARE.txt), the permissive
    open-hardware licence closest to MIT, as HardwareX requires an open hardware licence for designs.
    Firmware, software and other documentation stay MIT (LICENSE).
 2. **Acceptance threshold. Decided 2026-12-04:** both figures apply, because they measure different

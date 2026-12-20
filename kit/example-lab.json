@@ -1,0 +1,10 @@
+{
+  "sample_id": "M02-INLET-S01",
+  "lab": "name of the laboratory",
+  "na_meq_l": 6.0,
+  "ca_meq_l": 3.0,
+  "mg_meq_l": 2.0,
+  "chloride_meq_l": 5.0,
+  "boron_mg_l": 0.5,
+  "ph": 7.9
+}

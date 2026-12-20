@@ -61,3 +61,11 @@ The clock and service steps follow the Raspberry Pi documentation and have not y
 ## Paired plot trials
 
 Record irrigation water, drainage water or a 1:5 soil extract with the optional trial context. Each trial row carries its plot, paired control, visit, preparation method and amendment lot. [Field protocol](field_protocol.md) · [Example context](example-context.json)
+
+## Irrigation class, salinity and lab results
+
+`water_quality.py` reads a logger CSV and reports the FAO irrigation salinity class (FAO Irrigation and Drainage Paper 29: below 0.7 dS/m no restriction, 0.7-3.0 slight to moderate, above 3.0 severe), an approximate TDS and the practical salinity in ppt. Conductivity alone cannot see sodium or boron damage, so it also reads an optional lab file ([example-lab.json](example-lab.json)) and reports SAR, the infiltration class from SAR and EC together, and the chloride, boron and pH checks from the same FAO table. It only reads files: the logger, its CSV and the bench rule are unchanged.
+
+    python3 kit/water_quality.py --csv P1-M02.csv --lab P1-M02-lab.json
+
+The same probe and calibration (12,880 and 80,000 µS/cm) cover brackish pond water, so this conductivity channel is the one AmmoniaEye uses for salinity, and the one PumpLedger needs to turn pumped volume into salt delivered.

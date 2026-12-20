@@ -12,6 +12,10 @@ Every check uses one test rule: three fresh portions of a standard, ten repeat r
 
 The firmware and logger are prototypes. Physical probe accuracy, field conditions and host interoperability still require bench measurements.
 
+## Irrigation class and lab results
+
+`kit/water_quality.py` turns a logger CSV into the FAO irrigation salinity class, approximate TDS and salinity in ppt, and, with a lab file, SAR, infiltration, chloride, boron and pH checks. It reads files only, so the bench test is unchanged. [Details](kit/README.md#irrigation-class-salinity-and-lab-results)
+
 ## Paired plot trials
 
 Record irrigation water, drainage water or a 1:5 soil extract with the optional trial context. Each trial row carries its plot, paired control, visit, preparation method and amendment lot. [Field protocol](kit/field_protocol.md) · [Example context](kit/example-context.json)

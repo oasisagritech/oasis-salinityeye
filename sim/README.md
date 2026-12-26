@@ -1,6 +1,6 @@
 # SalinityEye virtual build
 
-Tests the kit before any part is bought. Two parts:
+Tests the kit before any part is bought. Three parts:
 
 1. **Firmware emulation**: `kit/firmware/salinityeye/salinityeye.ino` compiled unchanged for a PC, with
    software models of the Atlas EZO-EC carrier (I²C address 100) and the DS18B20. Its serial output goes
@@ -9,7 +9,12 @@ Tests the kit before any part is bought. Two parts:
    (5 standards × 5 temperatures × 3 portions × 10 repeats), scored with the same limits as
    `paper/analysis.py`, using error sizes taken from the parts' datasheets.
 
-Neither one is a measurement. Its results predict where trouble is likely; only the bench can say
+3. **Virtual Uno**: [board/](board) runs the compiled program, with the real Arduino, OneWire and
+   DallasTemperature code, on a model of the Uno. The EC board answers on the I²C wires and the DS18B20
+   answers bit by bit on pin 2. Build with `arduino-cli compile --fqbn arduino:avr:uno --output-dir
+   sim/board/build kit/firmware/salinityeye`, then run `npm ci && npm test` in `sim/board`.
+
+None of these is a measurement. Their results predict where trouble is likely; only the bench can say
 whether SalinityEye is accurate. Nothing here writes to `paper/results/`.
 
 ## Run

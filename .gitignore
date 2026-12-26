@@ -2,3 +2,5 @@ paper/.venv/
 __pycache__/
 .pytest_cache/
 sim/build/
+sim/board/build/
+sim/board/node_modules/

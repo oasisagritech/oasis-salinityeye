@@ -44,6 +44,12 @@ Record irrigation water, drainage water or a 1:5 soil extract with the optional 
 
 This project's licences cover only its own files, not the bought parts.
 
+## Cite
+
+Haddad H. (2026). SalinityEye v0.2.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847210
+
+This DOI always resolves to the latest archived version.
+
 ## Licence
 
 - Software: MIT, see [LICENSE](LICENSE).

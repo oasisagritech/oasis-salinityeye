@@ -43,10 +43,10 @@ module probe_holder() {   // sits across an 80 mm sample cup
   }
 }
 
-if (part == "box-base") box_base();
-if (part == "box-lid") box_lid();
-if (part == "probe-holder") probe_holder();
-if (part == "all") {
+mat_scale() if (part == "box-base") box_base();
+mat_scale() if (part == "box-lid") box_lid();
+mat_scale() if (part == "probe-holder") probe_holder();
+mat_scale() if (part == "all") {
   translate([0, 0, 0]) box_base();
   translate([0, 90, 0]) box_lid();
   translate([135, 0, 0]) probe_holder();

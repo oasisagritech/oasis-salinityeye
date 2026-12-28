@@ -1,6 +1,9 @@
-# Unreleased (main)
+## v0.3.0
 
-Changes since v0.2.0, not yet in a release:
+Released 28 December 2026 by Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Changes since v0.2.0:
+
+- Enclosure and probe holder, CAD revision 3, with new STL files and a parts check (CAD only, not printed or fit-checked)
+- Open Know-How manifest (okh.toml), REUSE licence metadata, security, contributing and AI-use notes
 
 - One test rule for every check: three fresh portions, ten repeat readings in each, each portion's mean within 5% of the reference meter. Written out and justified in kit/bench_protocol.md; kit/kit_check.py scores a check
 - Bench protocol moved from paper/ to kit/, so it is in the kit download
@@ -9,6 +12,8 @@ Changes since v0.2.0, not yet in a release:
 - Parts list: every price now from a US supplier in US dollars (checked 2026-12-17); the check standard and supplies are itemised and priced
 
 Clock and service are not yet tried on hardware. No accuracy results are included.
+
+## Earlier releases
 
 # SalinityEye v0.2.0
 

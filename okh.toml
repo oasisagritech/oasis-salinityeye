@@ -1,0 +1,61 @@
+# SPDX-FileCopyrightText: 2026 Hicham Haddad (Oasis Agritech)
+# SPDX-License-Identifier: CC-BY-4.0
+#
+# Open Know-How (OKH) manifest, format v2.4 from the Internet of Production Alliance
+# (https://github.com/iop-alliance/OpenKnowHow). It lists, in machine-readable form, where the
+# documentation that DIN SPEC 3105-1 and the OSHWA definition ask for lives in this repository,
+# so that open hardware search engines and reviewers can find it.
+
+okhv = "2.4"
+name = "SalinityEye"
+repo = "https://github.com/oasisagritech/oasis-salinityeye"
+version = "0.2.0"
+release = "https://doi.org/10.5281/zenodo.24847210"
+license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
+licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"
+organization = "Oasis Agritech"
+function = "Log irrigation-water conductivity and temperature offline. Check the probe against a known standard, then compare drainage water and soil extracts from treated and untreated plots. Research design at technology readiness level 2: not yet field-tested."
+documentation-language = "en"
+technology-readiness-level = "OTRL-2"
+documentation-readiness-level = "ODRL-2"
+publication = "https://doi.org/10.5281/zenodo.24847210"
+readme = "README.md"
+contribution-guide = ".github/CONTRIBUTING.md"
+bom = "kit/BOM.csv"
+manufacturing-instructions = "kit/README.md"
+source = ["hardware/3d/oasis_lib.scad", "hardware/3d/salinityeye.scad"]
+
+[[image]]
+location = "hardware/3d/preview.png"
+depicts = "Preview of the SalinityEye design"
+
+[[part]]
+name = "box base"
+tsdc = "3DP"
+export = ["hardware/3d/stl/box-base.stl"]
+[part.outer-dimensions]
+width = 121.8
+depth = 86.8
+height = 32.4
+
+[[part]]
+name = "box lid"
+tsdc = "3DP"
+export = ["hardware/3d/stl/box-lid.stl"]
+[part.outer-dimensions]
+width = 121.8
+depth = 86.8
+height = 5.3
+
+[[part]]
+name = "probe holder"
+tsdc = "3DP"
+export = ["hardware/3d/stl/probe-holder.stl"]
+[part.outer-dimensions]
+width = 96.0
+depth = 30.0
+height = 22.0
+
+[[software]]
+release = "https://doi.org/10.5281/zenodo.24847210"
+installation-guide = "README.md"

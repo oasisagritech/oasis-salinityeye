@@ -1,3 +1,14 @@
+## v0.4.0
+
+Released 29 December 2026 by Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Changes since v0.3.1:
+
+- Calibration for irrigation and drainage water is now dry, 1,413 and 12,880 µS/cm (was 12,880 and 80,000). The firmware still takes the old pair for brackish pond water
+- The kit check uses a 2,760 µS/cm standard (sold as 2,764), which is not a calibration point; added to the parts list without a price
+- Bench protocol: dated note of the change and an 84 µS/cm low-range check, reported but not part of pass or fail
+- Virtual bench model rerun with the new calibration points
+
+Not yet built or bench tested. No accuracy results are included.
+
 ## v0.3.0
 
 Released 28 December 2026 by Hicham Haddad (ORCID 0009-0006-3958-1190), Oasis Agritech. Changes since v0.2.0:

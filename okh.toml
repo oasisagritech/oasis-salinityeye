@@ -9,7 +9,7 @@
 okhv = "2.4"
 name = "SalinityEye"
 repo = "https://github.com/oasisagritech/oasis-salinityeye"
-version = "0.3.1"
+version = "0.4.0"
 release = "https://doi.org/10.5281/zenodo.24847210"
 license = "MIT AND CERN-OHL-P-2.0 AND CC-BY-4.0"
 licensor = "Hicham Haddad (Oasis Agritech) <info@oasisagritech.org>"

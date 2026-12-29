@@ -48,7 +48,7 @@ This project's licences cover only its own files, not the bought parts.
 
 ## Cite
 
-Haddad H. (2026). SalinityEye v0.3.1 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847210
+Haddad H. (2026). SalinityEye v0.4.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847210
 
 This DOI always resolves to the latest archived version.
 

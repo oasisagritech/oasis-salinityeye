@@ -1,5 +1,7 @@
 # SalinityEye
 
+**Prototype (TRL 2)** · bench validation pending. This is the stage shown on [oasisagritech.org](https://oasisagritech.org/products/salinityeye/).
+
 An offline irrigation-water conductivity and temperature instrument for Raspberry Pi 5. It uses an Arduino Uno, Atlas EZO-EC K 1.0 probe and DS18B20 thermometer.
 
 [Build page on Oasis Agritech](https://oasisagritech.org/products/salinityeye/) · [Wiring, calibration and logger instructions](kit/README.md) · [Bench test protocol and test rule](kit/bench_protocol.md) · [Parts list in US dollars](kit/BOM.csv)
@@ -46,7 +48,7 @@ This project's licences cover only its own files, not the bought parts.
 
 ## Cite
 
-Haddad H. (2026). SalinityEye v0.3.0 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847210
+Haddad H. (2026). SalinityEye v0.3.1 [Software]. Oasis Agritech. https://doi.org/10.5281/zenodo.24847210
 
 This DOI always resolves to the latest archived version.
 

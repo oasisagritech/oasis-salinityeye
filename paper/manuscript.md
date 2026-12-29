@@ -89,6 +89,7 @@ and validation, and can be borrowed.
 | RTC | Raspberry Pi 5 RTC battery (rechargeable ML-2020 coin cell with plug) for the clock | pi | 1 | 5.00 | https://www.adafruit.com/product/5817 |
 | REF | Hanna HI98192 handheld reference meter | reference | 1 | 949.99 | https://hannainst.com/hi98192-waterproof-portable-ec-tds-resistivity-salinity-meter.html |
 | STD | Hanna HI7031L 1413 µS/cm conductivity standard 500 mL | shared | 1 | 21.99 | https://hannainst.com/hi7031l.html |
+| CHK | Oakton 2764 µS/cm conductivity standard 500 mL for the kit check | shared | 1 |  | https://www.fishersci.com/shop/products/conductivity-tds-soln-2764us/13300113 |
 | USB | USB A–B data cable 1 m | shared | 1 | 3.95 | https://www.adafruit.com/product/62 |
 | BRD | Full-size breadboard 830 points | shared | 1 | 5.95 | https://www.adafruit.com/product/239 |
 | JMP | Male–male jumper wires (pack of 40) | shared | 1 | 3.95 | https://www.adafruit.com/product/758 |
@@ -107,7 +108,7 @@ and validation, and can be borrowed.
    upload kit/firmware/salinityeye/salinityeye.ino.
 5. With the Serial Monitor at 9600 baud, send `O,EC,1` and `K,?`; set `K,1.0` if needed.
 6. Calibrate: with the probe clean and dry send `Cal,dry`; then, with both probes in fresh portions
-   and bubbles cleared, `Cal,low,12880` and `Cal,high,80000`. Check `Cal,?` and record standard lots.
+   and bubbles cleared, `Cal,low,1413` and `Cal,high,12880`. Check `Cal,?` and record standard lots.
 
 ## 6. Operation instructions
 
@@ -116,7 +117,7 @@ and validation, and can be borrowed.
 2. Run `python3 kit/logger.py --port /dev/ttyACM0 --sample inlet-01 --output inlet-01.csv`, using a
    fresh output file per session. Stop with Ctrl+C.
 3. Before each session, run the check with the test rule (kit/bench_protocol.md): three fresh portions
-   of a 1,413 µS/cm standard reserved for verification, ten repeat readings in each beside the
+   of a 2,760 µS/cm standard reserved for verification, ten repeat readings in each beside the
    reference meter, each portion's mean within 5% of the reference mean; score it with kit/kit_check.py.
 4. Rinse the vessel with sample water, immerse both probes, remove bubbles and log stable readings.
    For soil, prepare a 1:5 extract as in kit/field_protocol.md and label the result EC1:5.
@@ -134,7 +135,7 @@ calibrated Hanna HI98192; then 7 daily readings of the 1.413 and 12.88 mS/cm sta
 unrecalibrated probe. Error is SalinityEye against the reference meter for the same portion. The
 acceptance criteria, fixed before data collection, are a bench mean absolute percentage error of 2.5%
 or less and no single portion more than 5% from the reference. The
-12.88 mS/cm standard is also the low calibration point, so its error reflects the calibration fit.
+1.413 and 12.88 mS/cm standards are also the calibration points, so their errors reflect the calibration fit.
 
 {{RESULTS}}
 

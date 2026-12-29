@@ -35,10 +35,11 @@ def test_fixed_three_percent_gain_fails_mape():
     assert r["p_mape_ok"] == 0.0 and r["p_portions_ok"] == 1.0
 
 
-def test_twelve_point_eight_eight_has_no_linearity_error():
-    # It is a calibration point, so the linearity term must vanish there.
+def test_calibration_points_have_no_linearity_error():
+    # The kit is calibrated at 1.413 and 12.88 mS/cm, so the linearity term must vanish there.
     distance = np.min(np.abs(np.log10(bench_mc.STANDARDS[:, None] / bench_mc.CAL_POINTS[None, :])), axis=1)
-    assert distance[list(bench_mc.STANDARDS).index(12.88)] == 0.0
+    for point in (1.413, 12.88):
+        assert distance[list(bench_mc.STANDARDS).index(point)] == 0.0
 
 
 def test_seeded_runs_repeat():

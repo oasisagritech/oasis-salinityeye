@@ -71,6 +71,13 @@ const components = [
   ],
   [
     "shared",
+    "CHK",
+    "Oakton 2764 µS/cm conductivity standard 500 mL for the kit check",
+    null,
+    "https://www.fishersci.com/shop/products/conductivity-tds-soln-2764us/13300113"
+  ],
+  [
+    "shared",
     "USB",
     "USB A–B data cable 1 m",
     3.95,
@@ -127,7 +134,7 @@ function showBuild() {
 }
 function showCheck() {
   const ec = Number(document.querySelector("#ec").value);
-  const error = Math.abs(ec - 1413) / 1413 * 100;
+  const error = Math.abs(ec - 2764) / 2764 * 100;
   document.querySelector("#result").textContent = ec + " µS/cm · " + error.toFixed(1) + "% difference · " + (error <= 5 ? "within" : "outside") + " the bench target.";
 }
 document.querySelectorAll("input[name=platform],#reference").forEach(el => el.addEventListener("change",showBuild));

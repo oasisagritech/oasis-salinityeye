@@ -39,7 +39,7 @@ Faults: `no-temp`, `power-on-85`, `intermittent-temp`, `no-ezo`, `syntax`, `busy
 
 - With the EC carrier missing or miswired, the firmware retried with no pause and flooded the USB
   link with error lines. It now waits one second after a failed command.
-- A mistyped setup command (for example `Cal,low,1413`) was silently ignored. It now replies
+- A mistyped setup command (for example `Cal,low,84`) was silently ignored. It now replies
   `# command not recognised: …`.
 
 Everything else behaved as intended: the EZO's default `EC,TDS,S,SG` output is cut to EC, the
@@ -51,13 +51,13 @@ planned standard from 1.413 to 80 mS/cm reaches the logger.
 | Scenario | One assembly passes | All three pass | Median MAPE |
 | --- | --- | --- | --- |
 | Typical parts | 100% | 99.9% | 0.5% |
-| Datasheet worst case (EZO ±2% split between gain and linearity) | 99.6% | 98.7% | 0.8% |
-| EZO's whole 2% spec as calibration gain | 94.6% | 84.7% | 1.1% |
-| Worst case with compensation coefficients not matched | 99.5% | 98.6% | 1.0% |
+| Datasheet worst case (EZO ±2% split between gain and linearity) | 99.6% | 98.8% | 0.8% |
+| EZO's whole 2% spec as calibration gain | 94.6% | 84.7% | 1.0% |
+| Worst case with compensation coefficients not matched | 99.6% | 98.8% | 1.0% |
 
 - The **MAPE ≤ 2.5%** rule is the one that fails first; the 5% per-portion rule has margin.
 - **Calibration gain decides the outcome.** An assembly whose calibration is 1% off passes 98% of the
-  time; 2% off, 73%; 3% off, 28%. Check every assembly on the 1.413 mS/cm verification standard before
+  time; 2% off, 73%; 3% off, 28%. Check every assembly on the 2.76 mS/cm verification standard before
   the full matrix, and recalibrate any that read more than 1% off. That saves a day of bath work.
 - The **DS18B20** matters: a 0.5 °C offset alone is about 1% of EC after compensation. Put it in the
   cup beside the EC probe, as the protocol says, and check it against the reference meter's thermometer.

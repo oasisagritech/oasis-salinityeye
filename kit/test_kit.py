@@ -19,7 +19,7 @@ def portion_csv(folder, name, ecs, temp=25.0, source="device"):
         w = csv.writer(f)
         w.writerow(["utc", "source", "sample", "temperature_C", "EC25_uS_cm"])
         for ec in ecs:
-            w.writerow(["2026-12-17T10:00:00+00:00", source, "check-1413", temp, ec])
+            w.writerow(["2026-12-17T10:00:00+00:00", source, "check-2760", temp, ec])
     return str(path)
 
 

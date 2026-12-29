@@ -101,7 +101,8 @@ byte i2c_write(byte address, const std::string &m) {
     ezo.payload = out;
   } else if (m == "Cal,?") {
     ezo.payload = "?CAL," + std::to_string(ezo.cal_points);
-  } else if (m == "Cal,dry" || m == "Cal,low,12880" || m == "Cal,high,80000") {
+  } else if (m == "Cal,dry" || m == "Cal,low,1413" || m == "Cal,high,12880" ||
+             m == "Cal,low,12880" || m == "Cal,high,80000") {
     ezo.cal_points = m == "Cal,dry" ? 0 : ezo.cal_points + 1;
   } else if (m == "K,?") {
     ezo.payload = "?K,1.0";

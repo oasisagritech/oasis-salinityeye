@@ -26,7 +26,7 @@ from analysis import MAPE_LIMIT, PORTION_LIMIT  # noqa: E402  same criteria as t
 STANDARDS = np.array([1.413, 2.76, 5.0, 12.88, 18.0])  # mS/cm at 25 °C
 TEMPS = np.array([15.0, 20.0, 25.0, 30.0, 35.0])        # bath set points, °C
 FILLS, REPEATS = 3, 10
-CAL_POINTS = np.array([12.88, 80.0])                    # kit two-point calibration, mS/cm
+CAL_POINTS = np.array([1.413, 12.88])                   # kit two-point calibration, mS/cm
 ALPHA = 0.019                                           # ~1.9 %/°C, KCl near 25 °C
 
 

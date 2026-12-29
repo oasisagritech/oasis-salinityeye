@@ -8,7 +8,7 @@ within 1 °C. The check passes when all three portions pass.
     python3 kit_check.py p1.csv p2.csv p3.csv --reference 1405 1411 1409 --reference-temp 24.9 25.0 25.1
 
 --reference takes, per portion and in file order, the mean of the reference meter's ten readings
-in µS/cm at 25 °C. Without a reference meter use --standard 1413: the result is printed but is a
+in µS/cm at 25 °C. Without a reference meter use --standard 2764 (the bottle's value): the result is printed but is a
 standard-only check and does not count as a pass under the rule.
 """
 import argparse

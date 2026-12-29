@@ -9,8 +9,8 @@ Questions for Hicham, to settle before the bench run or before submission.
 2. **Acceptance threshold. Decided 2026-12-04:** both figures apply, because they measure different
    things: bench MAPE ≤2.5% across the matrix and every portion within 5% of the reference.
    analysis.py reports both. The paper reports measured values whether or not they pass.
-3. **Calibration point reused.** 12.88 mS/cm is both the low calibration point and one of the five
-   test standards. Keep it (it shows calibration fit), but do not count it as independent accuracy.
+3. **Calibration point reused.** 1.413 and 12.88 mS/cm are both calibration points and two of the five
+   test standards. Keep them (they show calibration fit), but do not count them as independent accuracy.
 4. **Template.** HardwareX asks for its own manuscript template. manuscript.md follows the template's
    section order; move the text into the template at submission.
 5. **Data deposit.** HardwareX encourages depositing data (for example Mendeley Data or Zenodo). Plan

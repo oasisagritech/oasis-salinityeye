@@ -50,8 +50,10 @@ void loop() {
   if (Serial.available()) {
     String input = Serial.readStringUntil('\n');
     input.trim();
-    if (input == "Cal,dry" || input == "Cal,low,12880" ||
-        input == "Cal,high,80000" || input == "Cal,?" || input == "K,?" ||
+    if (input == "Cal,dry" ||
+        input == "Cal,low,1413" || input == "Cal,high,12880" ||   // irrigation and drainage water
+        input == "Cal,low,12880" || input == "Cal,high,80000" ||  // brackish pond water
+        input == "Cal,?" || input == "K,?" ||
         input == "K,1.0" || input == "O,EC,1") {
       if (command(input.c_str())) {
         Serial.print(F("# accepted "));

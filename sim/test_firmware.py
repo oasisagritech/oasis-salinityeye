@@ -60,16 +60,21 @@ def test_every_planned_standard_is_logged(exe, ec):
 
 def test_setup_commands_are_acknowledged(exe):
     lines, _ = run(exe, "--send", "O,EC,1", "--send", "K,?", "--send", "Cal,dry",
-                   "--send", "Cal,low,12880", "--send", "Cal,high,80000", "--send", "Cal,?", "--loops", 6)
+                   "--send", "Cal,low,1413", "--send", "Cal,high,12880", "--send", "Cal,?", "--loops", 6)
     acks = [l for l in lines if l.startswith("# accepted")]
     assert acks[1].endswith("?K,1.0")
     assert acks[-1].endswith("?CAL,2")
     assert sum(l.startswith("SE1,") for l in lines) == 6
 
 
+def test_brackish_calibration_pair_is_still_accepted(exe):
+    lines, _ = run(exe, "--send", "Cal,low,12880", "--send", "Cal,high,80000", "--loops", 2)
+    assert [l.split()[2] for l in lines if l.startswith("# accepted")] == ["Cal,low,12880", "Cal,high,80000"]
+
+
 def test_unknown_command_gets_an_answer(exe):
-    lines, _ = run(exe, "--send", "Cal,low,1413", "--loops", 1)
-    assert lines[0] == "# command not recognised: Cal,low,1413"
+    lines, _ = run(exe, "--send", "Cal,low,84", "--loops", 1)
+    assert lines[0] == "# command not recognised: Cal,low,84"
 
 
 @pytest.mark.parametrize("fault,message", [

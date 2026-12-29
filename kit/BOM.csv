@@ -9,6 +9,7 @@ pi,CASE,Official Raspberry Pi 5 case with fan,1,12.00,https://www.adafruit.com/p
 pi,RTC,Raspberry Pi 5 RTC battery (rechargeable ML-2020 coin cell with plug) for the clock,1,5.00,https://www.adafruit.com/product/5817
 reference,REF,Hanna HI98192 handheld reference meter,1,949.99,https://hannainst.com/hi98192-waterproof-portable-ec-tds-resistivity-salinity-meter.html
 shared,STD,Hanna HI7031L 1413 µS/cm conductivity standard 500 mL,1,21.99,https://hannainst.com/hi7031l.html
+shared,CHK,Oakton 2764 µS/cm conductivity standard 500 mL for the kit check,1,,https://www.fishersci.com/shop/products/conductivity-tds-soln-2764us/13300113
 shared,USB,USB A–B data cable 1 m,1,3.95,https://www.adafruit.com/product/62
 shared,BRD,Full-size breadboard 830 points,1,5.95,https://www.adafruit.com/product/239
 shared,JMP,Male–male jumper wires (pack of 40),1,3.95,https://www.adafruit.com/product/758

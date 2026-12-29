@@ -57,6 +57,8 @@ def tds_estimate_mg_l(ec25_us_cm):
 def salinity_ppt(ec25_us_cm):
     """Practical salinity (PSS-78) from EC already corrected to 25 C. Approximate below 2 ppt."""
     _check(ec25_us_cm, "EC")
+    if ec25_us_cm == 0:
+        return 0.0
     t = 25.0
     rt = 0.6766097 + 2.00564e-2 * t + 1.104259e-4 * t ** 2 - 6.9698e-7 * t ** 3 + 1.0031e-9 * t ** 4
     sr = math.sqrt(ec25_us_cm / (42914.0 * rt))
@@ -95,6 +97,8 @@ def ion_checks(lab, ec25_us_cm):
         out["sar"] = round(s, 2)
         out["sodium_surface_irrigation"] = NONE if s < 3 else SLIGHT if s <= 9 else SEVERE
         out["infiltration"] = infiltration_class(min(s, 40), ec25_us_cm)
+        if s > 40:
+            out["sar_note"] = "SAR is above 40, beyond the FAO 29 table: shown as the highest band; ask a soil specialist"
     if "chloride_meq_l" in lab:
         c = lab["chloride_meq_l"]
         _check(c, "chloride")

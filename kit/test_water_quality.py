@@ -46,6 +46,16 @@ class WaterQualityTests(unittest.TestCase):
         self.assertIn("do not apply", soil)
         self.assertNotIn("restriction", soil)
 
+    def test_zero_reading_is_zero_salinity(self):
+        # PSS-78's constant term would otherwise report 0.01 ppt for no conductivity at all
+        self.assertEqual(wq.salinity_ppt(0), 0.0)
+
+    def test_sar_beyond_the_table_is_said_out_loud(self):
+        high = wq.ion_checks({"na_meq_l": 200.0, "ca_meq_l": 3.0, "mg_meq_l": 2.0}, 1500)
+        self.assertIn("above 40", high["sar_note"])
+        ordinary = wq.ion_checks({"na_meq_l": 6.0, "ca_meq_l": 3.0, "mg_meq_l": 2.0}, 1500)
+        self.assertNotIn("sar_note", ordinary)
+
     def test_bad_values_are_refused(self):
         for bad in (-1, float("nan"), None):
             with self.assertRaises(ValueError):
